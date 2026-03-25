@@ -1,0 +1,10 @@
+.plate-viewer-container {
+  width: 50%;
+  margin: auto;
+}
+
+@media only screen and (max-width: 750px) {
+  .plate-viewer-container {
+    width: 100%;
+  }
+}

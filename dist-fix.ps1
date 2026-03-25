@@ -1,0 +1,1 @@
+(Get-Content ./dist/platex-admin/index.html) -replace 'type="module"', 'type="text/javascript" type="module"' | Out-File -encoding ASCII ./dist/platex-admin/index.html

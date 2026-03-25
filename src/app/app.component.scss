@@ -1,0 +1,80 @@
+.main-page-container {
+  min-height: 100vh;
+}
+
+.mobile-nav-header {
+  cursor: pointer;
+  text-decoration: none;
+  color: inherit;
+  font-size: 20px;
+  margin: 0;
+  align-items: center;
+  background: white;
+  color: black;
+  border-bottom: 1px solid #f2f2f2;
+}
+
+.logo a {
+  letter-spacing: 0px;
+  font-weight: bold;
+  font-size: 30px;
+  padding: 15px 20px;
+  text-decoration: none !important;
+  color: black !important;
+}
+
+/* .favouriteDrawer { width: auto; } */
+
+.navigation {
+  padding: 10px;
+  margin-top: 25px;
+}
+
+.favourites {
+  padding: 10px;
+}
+
+.nav-item {
+  padding: 15px 20px;
+  font-weight: bold;
+  border-left: 1px solid #f2f2f2;
+}
+
+.navigation .item {
+  margin: 0 0 15px 0;
+}
+
+.navigation .item:not(:first-child) {
+  margin: 15px 0;
+}
+
+.navigation .item:hover {
+  opacity: 0.3;
+}
+
+.navigation a {
+  font-size: 25px;
+  margin: 0 0 0 10px;
+  width: 100%;
+  text-decoration: none !important;
+  color: black !important;
+}
+
+.navigation a:not(:last-child) {
+  margin: 0 10px;
+}
+
+.navigation a mat-icon {
+  margin-right: 5px !important;
+  vertical-align: middle;
+}
+
+::ng-deep .mat-drawer-inner-container {
+  background-color: white;
+}
+
+@media only screen and (max-width: 750px) {
+  .favouriteDrawer {
+    width: 100vw;
+  }
+}

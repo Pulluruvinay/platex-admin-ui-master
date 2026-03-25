@@ -1,0 +1,267 @@
+<div>
+  <div
+    style="
+      padding: 5px;
+      box-sizing: border-box;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    "
+  >
+    <h2 style="margin: 0">{{ config.carName }}</h2>
+    <button mat-icon-button (click)="closeDialog()">
+      <mat-icon>close</mat-icon>
+    </button>
+  </div>
+  <div
+    style="display: block; margin: auto"
+    id="smart-plate-viewer-container"
+  ></div>
+  <div class="admin-controls" *ngIf="useControls && plateViewer">
+    <div style="display: flex; justify-content: space-between">
+      <div>
+        <label class="image-upload-container btn btn-bwm">
+          <p>Select Image</p>
+          <input
+            #imageInput
+            type="file"
+            accept="image/*"
+            (change)="processFile(imageInput)"
+          />
+          <div>
+            <img style="width: 500px" [src]="originalImage" />
+          </div>
+        </label>
+      </div>
+
+      <mat-form-field appearance="fill">
+        <mat-label>Font Colour</mat-label>
+        <input
+          matInput
+          type="text"
+          (change)="fontChange()"
+          [(ngModel)]="fontColour"
+        />
+      </mat-form-field>
+
+      <div>
+        <p>Colour with live update</p>
+        <input
+          [(colorPicker)]="fontColour"
+          [style.background]="fontColour"
+          (colorPickerChange)="fontChange()"
+        />
+      </div>
+      <div>
+        <p>Colour with picker</p>
+        <input
+          type="color"
+          (change)="colourPick($event)"
+          style="
+            border: 0;
+            padding: 0;
+            margin: 0;
+            height: 21px;
+            width: 100%;
+            background: none;
+          "
+        />
+      </div>
+    </div>
+    <div class="admin-control-section">
+      <!-- TEXT POS -->
+      <div class="admin-control-field">
+        <mat-form-field appearance="fill">
+          <mat-label for="x_slider">Text X</mat-label>
+          <input
+            matInput
+            type="number"
+            step=".5"
+            (change)="posChange()"
+            [(ngModel)]="plateViewer.boxMesh?.position.x"
+            autocomplete="off"
+          />
+        </mat-form-field>
+        <mat-slider
+          style="width: 100%"
+          id="x_slider"
+          [min]="0 - width / 2"
+          [max]="0 + width / 2"
+          step="1"
+          [thumbmat-label]="false"
+          [(value)]="plateViewer.boxMesh?.position.x"
+          (change)="posChange()"
+          (input)="posChange()"
+        ></mat-slider>
+      </div>
+
+      <div class="admin-control-field">
+        <mat-form-field appearance="fill">
+          <mat-label for="y_slider">Text Y</mat-label>
+          <input
+            matInput
+            type="number"
+            step=".5"
+            (change)="posChange()"
+            [(ngModel)]="plateViewer.boxMesh?.position.y"
+            autocomplete="off"
+          />
+        </mat-form-field>
+        <mat-slider
+          style="width: 100%"
+          id="y_slider"
+          [min]="0 - height / 2"
+          [max]="0 + height / 2"
+          step="1"
+          [thumbmat-label]="false"
+          [(value)]="plateViewer.boxMesh?.position.y"
+          (change)="posChange()"
+          (input)="posChange()"
+        ></mat-slider>
+      </div>
+
+      <!-- TEXT SIZE -->
+      <div class="admin-control-field">
+        <mat-form-field appearance="fill">
+          <mat-label for="scale_slider">Font Size</mat-label>
+          <input
+            matInput
+            type="number"
+            step=".01"
+            (change)="fontChange()"
+            [(ngModel)]="scaleSize"
+            autocomplete="off"
+          />
+        </mat-form-field>
+        <mat-slider
+          style="width: 100%"
+          id="scale_slider"
+          [min]="0.01"
+          [max]="2"
+          step=".01"
+          [thumbmat-label]="false"
+          [(value)]="scaleSize"
+          (change)="fontChange()"
+          (input)="fontChange()"
+        ></mat-slider>
+      </div>
+    </div>
+
+    <div class="admin-control-section">
+      <!-- TEXT ROTATION -->
+      <div class="admin-control-field">
+        <mat-form-field appearance="fill">
+          <mat-label for="x_rot">X Rotation</mat-label>
+          <input
+            matInput
+            type="number"
+            step=".01"
+            (change)="rotChange()"
+            [(ngModel)]="rotX"
+            autocomplete="off"
+          />
+        </mat-form-field>
+        <mat-slider
+          style="width: 100%"
+          id="x_rot"
+          [min]="-180"
+          [max]="180"
+          step=".01"
+          [thumbmat-label]="false"
+          [(value)]="rotX"
+          (change)="rotChange()"
+          (input)="rotChange()"
+        ></mat-slider>
+      </div>
+
+      <div class="admin-control-field">
+        <mat-form-field appearance="fill">
+          <mat-label for="y_rot">Y Rotation</mat-label>
+          <input
+            matInput
+            type="number"
+            step=".01"
+            (change)="rotChange()"
+            [(ngModel)]="rotY"
+            autocomplete="off"
+          />
+        </mat-form-field>
+        <mat-slider
+          style="width: 100%"
+          id="y_rot"
+          [min]="-180"
+          [max]="180"
+          step=".01"
+          [thumbmat-label]="false"
+          [(value)]="rotY"
+          (change)="rotChange()"
+          (input)="rotChange()"
+        ></mat-slider>
+      </div>
+
+      <div class="admin-control-field">
+        <mat-form-field appearance="fill">
+          <mat-label for="z_rot">Z Rotation</mat-label>
+          <input
+            matInput
+            type="number"
+            step=".01"
+            (change)="rotChange()"
+            [(ngModel)]="rotZ"
+            autocomplete="off"
+          />
+        </mat-form-field>
+        <mat-slider
+          style="width: 100%"
+          id="z_rot"
+          [min]="-180"
+          [max]="180"
+          step=".01"
+          [thumbmat-label]="false"
+          [(value)]="rotZ"
+          (change)="rotChange()"
+          (input)="rotChange()"
+        ></mat-slider>
+      </div>
+    </div>
+
+    <div class="admin-control-section">
+      <mat-form-field appearance="fill">
+        <mat-label>Car name</mat-label>
+        <input
+          matInput
+          type="text"
+          [(ngModel)]="config.carName"
+          autocomplete="off"
+          name="CarName"
+        />
+      </mat-form-field>
+      <mat-form-field appearance="fill">
+        <mat-label>Save name</mat-label>
+        <input matInput [(ngModel)]="plateViewer.name" />
+      </mat-form-field>
+      <button (click)="saveImageConfig()" [color]="'primary'" mat-raised-button>
+        Save
+      </button>
+      <p>GroupId: {{ config.groupId }}</p>
+    </div>
+
+    <div class="admin-control-section">
+      <mat-form-field appearance="fill" *ngIf="plateViewer">
+        <mat-label>Registration</mat-label>
+        <input matInput [(ngModel)]="plateViewer.text" (change)="regChange()" />
+      </mat-form-field>
+      <button (click)="getImage()" [color]="'primary'" mat-raised-button>
+        Get Image
+      </button>
+      <button mat-icon-button (click)="deleteConfig()">
+        <mat-icon>delete</mat-icon>
+      </button>
+      <img
+        style="width: 100%; display: block"
+        *ngIf="imageSource"
+        [src]="imageSource"
+      />
+    </div>
+  </div>
+</div>

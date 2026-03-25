@@ -1,0 +1,40 @@
+<div style="margin: 20px 0">
+  <pla-results-header>
+    <div
+      style="
+        width: 100%;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      "
+    >
+      <p style="margin: 0">Audit Logs</p>
+      <div style="flex: 1 1 auto"></div>
+      <button mat-icon-button [color]="'primary'" (click)="getAudits()">
+        <mat-icon>refresh</mat-icon>
+      </button>
+    </div>
+  </pla-results-header>
+  <table
+    *ngIf="auditLogs"
+    mat-table
+    [dataSource]="auditLogs"
+    class="mat-elevation-z8"
+  >
+    <ng-container matColumnDef="log">
+      <th mat-header-cell *matHeaderCellDef>Log</th>
+      <td mat-cell *matCellDef="let element">{{ element.log }}</td>
+    </ng-container>
+    <ng-container matColumnDef="userId">
+      <th mat-header-cell *matHeaderCellDef>User Id</th>
+      <td mat-cell *matCellDef="let element">{{ element.userId }}</td>
+    </ng-container>
+    <ng-container matColumnDef="time">
+      <th mat-header-cell *matHeaderCellDef>Time</th>
+      <td mat-cell *matCellDef="let element">{{ element.time }}</td>
+    </ng-container>
+
+    <tr mat-header-row *matHeaderRowDef="auditLogHeaders"></tr>
+    <tr mat-row *matRowDef="let row; columns: auditLogHeaders"></tr>
+  </table>
+</div>

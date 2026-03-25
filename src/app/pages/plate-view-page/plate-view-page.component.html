@@ -1,0 +1,42 @@
+<div class="plate-viewer-container">
+  <div>
+    <div style="padding: 10px 10px 5px">
+      <button mat-raised-button [color]="'primary'" (click)="createNewConfig()">
+        Create new image config
+      </button>
+    </div>
+    <div class="config-option-container">
+      <ng-container *ngFor="let config of configs">
+        <div class="config-option" (click)="loadConfig(config)">
+          <div
+            class="config-option-background"
+            [style.background-image]="'url(' + getConfigThumbnail(config) + ')'"
+          ></div>
+          <div style="padding: 10px 0">
+            <p style="margin: 0">{{ config.carName }}</p>
+            <p style="margin: 0; font-size: 12px">{{ config.groupId }}</p>
+          </div>
+        </div>
+      </ng-container>
+
+      <div class="config-option-background empty"></div>
+      <div class="config-option-background empty"></div>
+      <div class="config-option-background empty"></div>
+      <div class="config-option-background empty"></div>
+      <div class="config-option-background empty"></div>
+      <div class="config-option-background empty"></div>
+      <div class="config-option-background empty"></div>
+      <div class="config-option-background empty"></div>
+      <div class="config-option-background empty"></div>
+      <div class="config-option-background empty"></div>
+      <div class="config-option-background empty"></div>
+      <div class="config-option-background empty"></div>
+      <div class="config-option-background empty"></div>
+      <div class="config-option-background empty"></div>
+      <div class="config-option-background empty"></div>
+      <div class="config-option-background empty"></div>
+      <div class="config-option-background empty"></div>
+      <div class="config-option-background empty"></div>
+    </div>
+  </div>
+</div>

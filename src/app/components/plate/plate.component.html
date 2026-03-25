@@ -1,0 +1,38 @@
+<div>
+  <ng-container *ngIf="rawPlate == null; else showRawPlate">
+    <div
+      class="{{ smallPlate ? 'small' : '' }} plate-container {{
+        mobileSmall ? 'mobile-small' : ''
+      }}"
+      *ngIf="plate"
+    >
+      <div class="plate" [class.faded-plate]="disabled">
+        <p *ngIf="plate.formattedRegistration">
+          {{ plate.formattedRegistration }}
+        </p>
+        <p *ngIf="!plate.formattedRegistration">{{ plate.registration }}</p>
+      </div>
+      <p *ngIf="showPrice">
+        {{ plate.priceBreakdown.total | currency: "GBP" }}
+      </p>
+    </div>
+  </ng-container>
+  <ng-template #showRawPlate>
+    <ng-container *ngIf="rawPlate != ''; else skeletonPlate">
+      <div
+        class="{{ smallPlate ? 'small' : '' }} plate-container {{
+          mobileSmall ? 'mobile-small' : ''
+        }}"
+      >
+        <div class="plate">
+          <p>{{ rawPlate }}</p>
+        </div>
+      </div>
+    </ng-container>
+    <ng-template #skeletonPlate>
+      <div class="faded-plate plate">
+        <p class="skeleton-item">PLATEX</p>
+      </div>
+    </ng-template>
+  </ng-template>
+</div>

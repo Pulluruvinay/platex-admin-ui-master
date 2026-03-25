@@ -1,0 +1,107 @@
+<div>
+  <div
+    style="
+      padding: 5px;
+      box-sizing: border-box;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    "
+  >
+    <h2 style="margin: 0">Create a new car config</h2>
+    <button mat-icon-button (click)="closeDialog()">
+      <mat-icon>close</mat-icon>
+    </button>
+  </div>
+  <div style="padding: 5px; box-sizing: border-box">
+    <div>
+      <h2>Select a group for this image</h2>
+      <div class="config-option-container">
+        <ng-container *ngFor="let config of groups">
+          <div
+            style="margin: 0 10px; cursor: pointer"
+            (click)="setGroupId(config)"
+          >
+            <div
+              style="
+                width: 200px;
+                height: 200px;
+                background-size: cover;
+                background-repeat: no-repeat;
+                background-position: center;
+              "
+              [style.background-image]="
+                'url(' + getConfigThumbnail(config) + ')'
+              "
+            ></div>
+            <p style="text-align: center">{{ config.groupId }}</p>
+          </div>
+        </ng-container>
+
+        <div style="margin: 0 10px; width: 200px; height: 0px"></div>
+        <div style="margin: 0 10px; width: 200px; height: 0px"></div>
+        <div style="margin: 0 10px; width: 200px; height: 0px"></div>
+        <div style="margin: 0 10px; width: 200px; height: 0px"></div>
+        <div style="margin: 0 10px; width: 200px; height: 0px"></div>
+        <div style="margin: 0 10px; width: 200px; height: 0px"></div>
+        <div style="margin: 0 10px; width: 200px; height: 0px"></div>
+        <div style="margin: 0 10px; width: 200px; height: 0px"></div>
+        <div style="margin: 0 10px; width: 200px; height: 0px"></div>
+        <div style="margin: 0 10px; width: 200px; height: 0px"></div>
+        <div style="margin: 0 10px; width: 200px; height: 0px"></div>
+        <div style="margin: 0 10px; width: 200px; height: 0px"></div>
+        <div style="margin: 0 10px; width: 200px; height: 0px"></div>
+        <div style="margin: 0 10px; width: 200px; height: 0px"></div>
+        <div style="margin: 0 10px; width: 200px; height: 0px"></div>
+        <div style="margin: 0 10px; width: 200px; height: 0px"></div>
+        <div style="margin: 0 10px; width: 200px; height: 0px"></div>
+      </div>
+
+      <mat-form-field appearance="fill" style="width: 100%">
+        <mat-label style="width: 100%"
+          >Select a group to add this image to (Or type a name for a new group.)
+          only use letters, numbers and spaces</mat-label
+        >
+        <input
+          matInput
+          type="text"
+          style="width: 100%"
+          [(ngModel)]="config.groupId"
+        />
+      </mat-form-field>
+    </div>
+
+    <div>
+      <h2>Whats the name of this car (This will appear in the site)</h2>
+      <mat-form-field appearance="fill">
+        <mat-label>Car Name</mat-label>
+        <input matInput type="text" [(ngModel)]="config.carName" />
+      </mat-form-field>
+
+      <h2>
+        Select the picture of the car to upload, please wait for the thumbnail
+        to load before submitting
+      </h2>
+      <label class="image-upload-container btn btn-bwm">
+        <p>Select Image</p>
+        <input
+          #imageInput
+          type="file"
+          accept="image/*"
+          (change)="processFile(imageInput)"
+        />
+        <div>
+          <img style="width: 200px" [src]="selectedImage" />
+        </div>
+      </label>
+    </div>
+
+    <h2>
+      Submit to save settings, this will close your current window and update
+      your list
+    </h2>
+    <button mat-raised-button (click)="submit()" [color]="'warn'">
+      Submit
+    </button>
+  </div>
+</div>

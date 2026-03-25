@@ -1,0 +1,48 @@
+<div style="font-family: 'UKReg' !important">
+  <div
+    style="
+      padding: 5px;
+      box-sizing: border-box;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    "
+  >
+    <h2 style="margin: 0">
+      Edit ebay listing<span *ngIf="listing">({{ listing.id }})</span>
+    </h2>
+    <div style="flex: 1 1 auto"></div>
+    <button mat-icon-button (click)="save()">
+      <mat-icon>save</mat-icon>
+    </button>
+    <button mat-icon-button (click)="closeDialog()">
+      <mat-icon>close</mat-icon>
+    </button>
+  </div>
+
+  <div *ngIf="listing">
+    <div>
+      <mat-form-field style="width: 90%; display: block; margin: auto">
+        <mat-label>Title</mat-label>
+        <input matInput [(ngModel)]="listing.title" />
+      </mat-form-field>
+
+      <mat-form-field style="width: 200px; display: block; margin: auto">
+        <mat-label>Price in pence</mat-label>
+        <input matInput [(ngModel)]="listing.price" />
+      </mat-form-field>
+    </div>
+
+    <div
+      *ngFor="let generatedImage of generatedFiles"
+      style="display: block; margin: auto; width: 40%; min-width: 400px"
+    >
+      <img style="width: 100%" [src]="generatedImage.b64" />
+    </div>
+    <!-- <p style="text-align: center">
+      slider wont work in admin site as javascript cant be loaded after page
+      load
+    </p>
+    <div id="description"></div> -->
+  </div>
+</div>

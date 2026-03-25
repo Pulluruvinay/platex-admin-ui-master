@@ -1,0 +1,35 @@
+@font-face {
+  font-family: UKReg;
+  src: url("/assets/test.ttf") format("truetype");
+}
+
+.admin-controls {
+  padding: 10px;
+  box-sizing: border-box;
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.admin-control-section {
+  width: 50%;
+}
+
+.admin-control-field {
+  display: flex;
+  align-items: center;
+
+  mat-slider {
+    flex: 1 1 auto;
+  }
+}
+
+@media only screen and (max-width: 500px) {
+  .admin-controls {
+    display: block;
+  }
+
+  .admin-control-section {
+    width: 100%;
+  }
+}

@@ -1,0 +1,84 @@
+.plate-container {
+  display: block;
+}
+
+.plate-container p {
+  text-align: center;
+  color: black;
+  font-size: 20px;
+}
+
+.plate {
+  width: 200px;
+  max-width: 100%;
+  border-radius: 6px;
+  background: #ffc72c;
+  margin: 10px auto;
+  text-align: center;
+  cursor: pointer;
+  user-select: none;
+}
+
+.plate p {
+  font-family: "UKReg" !important;
+  border-collapse: collapse;
+  color: black;
+  display: block;
+  padding: 5px 10px;
+  font-size: 40px;
+  line-height: 100%;
+  margin: 0;
+  overflow: hidden;
+  text-overflow: clip;
+  white-space: nowrap;
+  text-shadow: -1px -1px rgb(255 255 255 / 50%);
+  background-color: #f9cd27;
+  background-image: linear-gradient(
+    to bottom right,
+    rgba(255, 255, 255, 0.03125) 0,
+    rgba(255, 255, 255, 0.03125) 50%,
+    rgba(0, 0, 0, 0.03125) 51%,
+    rgba(0, 0, 0, 0) 100%
+  );
+  box-shadow: inset 1px 1px 1px 1px rgb(255 255 255 / 25%),
+    inset 0 1px rgb(255 255 255 / 50%),
+    inset 0 -0.25em 1em -0.4em rgb(0 0 0 / 25%),
+    inset 0 0.5em 0.5em -0.4em rgb(255 255 255 / 50%),
+    0 0 0 1px rgb(0 0 0 / 10%), 0 0.05em 0.192em rgb(0 0 0 / 50%);
+}
+
+.small .plate {
+  width: 135px;
+}
+
+.small .plate p {
+  padding: 4px 7px;
+  font-size: 28px;
+}
+
+@media only screen and (max-width: 650px) {
+  .mobile-small .plate {
+    width: 135px;
+  }
+
+  .mobile-small .plate p {
+    padding: 4px 4px;
+    font-size: 28px;
+  }
+
+  .small .plate p {
+    padding: 4px 4px;
+    font-size: 28px;
+  }
+}
+
+@media only screen and (max-width: 300px) {
+  .plate {
+    width: 105px;
+  }
+
+  .plate p {
+    padding: 4px 4px;
+    font-size: 22px;
+  }
+}

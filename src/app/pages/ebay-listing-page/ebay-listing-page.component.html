@@ -1,0 +1,91 @@
+<mat-form-field style="width: 100%" appearance="fill">
+  <mat-label>EBAY TOKEN</mat-label>
+  <input matInput [(ngModel)]="token" />
+</mat-form-field>
+<button mat-raised-button [color]="'warn'" (click)="AUTOLIST()">
+  AUTOLIST
+</button>
+
+<div style="margin: 20px 0">
+  <pla-results-header>
+    <div
+      style="
+        width: 100%;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      "
+    >
+      <p style="margin: 0">Listings</p>
+      <div style="flex: 1 1 auto"></div>
+      <button mat-icon-button [color]="'primary'" (click)="reqEbayAuth()">
+        <mat-icon>login</mat-icon>
+      </button>
+      <button mat-icon-button [color]="'primary'" (click)="getPreListings()">
+        <mat-icon>refresh</mat-icon>
+      </button>
+    </div>
+  </pla-results-header>
+  <table
+    *ngIf="listings"
+    mat-table
+    [dataSource]="listings"
+    class="mat-elevation-z8"
+  >
+    <ng-container matColumnDef="registration">
+      <th mat-header-cell *matHeaderCellDef>Registration</th>
+      <td mat-cell *matCellDef="let element">
+        <div style="display: flex; align-items: center">
+          <button
+            id="OPEN_CONFIG_{{ element.registration }}"
+            mat-icon-button
+            [style.color]="eye_status_colour(element)"
+            (click)="viewListing(element)"
+          >
+            <mat-icon>visibility</mat-icon>
+          </button>
+          <button
+            mat-icon-button
+            [color]="'black'"
+            (click)="createListing(element)"
+          >
+            <mat-icon>publish</mat-icon>
+          </button>
+          <button
+            mat-icon-button
+            [color]="'black'"
+            (click)="deleteListing(element)"
+          >
+            <mat-icon>delete</mat-icon>
+          </button>
+          <mat-icon *ngIf="element.active; else notActive" style="color: green"
+            >attach_money</mat-icon
+          >
+          <ng-template #notActive>
+            <mat-icon style="color: red">money_off</mat-icon>
+          </ng-template>
+          <div style="margin: 0 10px">
+            {{ element.registration }}
+          </div>
+        </div>
+      </td>
+    </ng-container>
+    <ng-container matColumnDef="price">
+      <th mat-header-cell *matHeaderCellDef>Price</th>
+      <td mat-cell *matCellDef="let element">
+        {{ price(element.price) | currency: "GBP" }}
+      </td>
+    </ng-container>
+    <ng-container matColumnDef="title">
+      <th mat-header-cell *matHeaderCellDef>Title</th>
+      <td mat-cell *matCellDef="let element">{{ element.title }}</td>
+    </ng-container>
+    <ng-container matColumnDef="tags">
+      <th mat-header-cell *matHeaderCellDef>Tags</th>
+      <td mat-cell *matCellDef="let element">{{ element.tags }}</td>
+    </ng-container>
+
+    <tr mat-header-row *matHeaderRowDef="listingHeaders"></tr>
+    <tr mat-row *matRowDef="let row; columns: listingHeaders"></tr>
+  </table>
+</div>

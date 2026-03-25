@@ -1,0 +1,112 @@
+<mat-drawer-container class="main-page-container">
+  <mat-drawer
+    #navDrawer
+    mode="over"
+    position="start"
+    style="width: 100vw"
+    [autoFocus]="false"
+  >
+    <div class="flex-container mobile-nav-header">
+      <div class="logo">
+        <a [routerLink]="'/landing'"
+          >PLATE<span style="color: #ffc72c">X</span></a
+        >
+      </div>
+      <div class="flex-space"></div>
+      <a class="nav-item" (click)="navDrawer.close()">
+        <mat-icon>close</mat-icon>
+      </a>
+    </div>
+    <div class="navigation">
+      <ng-container *ngFor="let navOption of navigation">
+        <ng-container *ngIf="!navOption.icon">
+          <ng-container *ngIf="navOption.menu; else noMenu">
+            <div class="item">
+              <a [matMenuTriggerFor]="menu">
+                {{ navOption.viewRoute }}
+              </a>
+            </div>
+            <!-- MAIN DROPDOWN MENU -->
+            <mat-menu #menu="matMenu">
+              <!-- SUB MENU -->
+              <ng-container *ngFor="let navMenuItem of navOption.menu">
+                <ng-container *ngIf="navMenuItem.subMenu; else noSubMenu">
+                  <button mat-menu-item [matMenuTriggerFor]="subMatMenu">
+                    {{ navMenuItem.viewRoute }}
+                  </button>
+                  <mat-menu #subMatMenu="matMenu">
+                    <button
+                      *ngFor="let navMenuSubItem of navMenuItem.subMenu"
+                      mat-menu-item
+                      (click)="navMenuSubItem.action()"
+                    >
+                      {{ navMenuSubItem.viewRoute }}
+                    </button>
+                  </mat-menu>
+                </ng-container>
+
+                <!-- NO SUB MENU -->
+                <ng-template #noSubMenu>
+                  <button mat-menu-item (click)="navMenuItem.action()">
+                    {{ navMenuItem.viewRoute }}
+                  </button>
+                </ng-template>
+              </ng-container>
+            </mat-menu>
+          </ng-container>
+
+          <!-- NO MAIN DROPDOWN MENU -->
+          <ng-template #noMenu>
+            <ng-container *ngIf="navOption != null">
+              <div class="item">
+                <a [routerLink]="navOption.route">
+                  {{ navOption.viewRoute }}
+                </a>
+              </div>
+            </ng-container>
+          </ng-template>
+        </ng-container>
+      </ng-container>
+
+      <ng-container *ngFor="let navOption of navigation">
+        <ng-container *ngIf="navOption.icon">
+          <ng-container *ngIf="navOption.menu; else noMenu">
+            <div class="item">
+              <a [matMenuTriggerFor]="menu">
+                <mat-icon class="material-icons-outlined">{{
+                  navOption.viewRoute
+                }}</mat-icon>
+              </a>
+            </div>
+            <mat-menu #menu="matMenu">
+              <ng-container *ngFor="let navMenuItem of navOption.menu">
+                <button mat-menu-item (click)="navMenuItem.action()">
+                  {{ navMenuItem.viewRoute }}
+                </button>
+              </ng-container>
+            </mat-menu>
+          </ng-container>
+          <ng-template #noMenu>
+            <div class="item">
+              <a [routerLink]="navOption.route">
+                <mat-icon class="material-icons-outlined">{{
+                  navOption.viewRoute
+                }}</mat-icon>
+              </a>
+            </div>
+          </ng-template>
+        </ng-container>
+      </ng-container>
+    </div>
+  </mat-drawer>
+
+  <mat-drawer-content>
+    <pla-header
+      (navigationToggle)="navDrawer.open()"
+      [navigation]="navigation"
+    ></pla-header>
+    <div class="not_page">
+      <router-outlet></router-outlet>
+    </div>
+  </mat-drawer-content>
+</mat-drawer-container>

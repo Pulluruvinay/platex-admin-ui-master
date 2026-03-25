@@ -1,0 +1,205 @@
+<div
+  style="margin: 20px 0"
+  class="reg-tracking"
+  *ngIf="registrationTracking && registrationTracking.length > 0"
+>
+  <pla-results-header>
+    <div
+      style="
+        width: 100%;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      "
+    >
+      <p style="margin: 0">Registration Track Poitns</p>
+      <div style="flex: 1 1 auto"></div>
+      <button
+        mat-icon-button
+        [color]="'primary'"
+        (click)="registrationTracking = []"
+      >
+        <mat-icon>clear</mat-icon>
+      </button>
+    </div>
+  </pla-results-header>
+  <table
+    mat-table
+    *ngIf="registrationTracking"
+    [dataSource]="registrationTracking"
+    class="mat-elevation-z8"
+  >
+    <ng-container matColumnDef="day">
+      <th mat-header-cell *matHeaderCellDef>Date</th>
+      <td mat-cell *matCellDef="let element">
+        {{ element.day | date : "dd/MM/YYYY" }} ({{
+          element.affiliateLinkClicks.length
+        }})
+      </td>
+    </ng-container>
+    <ng-container matColumnDef="registration">
+      <th mat-header-cell *matHeaderCellDef>Registration</th>
+      <td mat-cell *matCellDef="let element">{{ element.registration }}</td>
+    </ng-container>
+    <ng-container matColumnDef="affiliateLinkClicks">
+      <th mat-header-cell *matHeaderCellDef class="large-col">
+        Affiliate Links
+      </th>
+      <td mat-cell *matCellDef="let element" class="large-col">
+        <p
+          style="margin-bottom: 0"
+          *ngFor="let link of element.affiliateLinkClicks"
+        >
+          {{ link }}
+        </p>
+      </td>
+    </ng-container>
+
+    <tr mat-header-row *matHeaderRowDef="registrationTrackingHeaders"></tr>
+    <tr mat-row *matRowDef="let row; columns: registrationTrackingHeaders"></tr>
+  </table>
+</div>
+
+<div style="margin: 20px 0" class="main-tracking">
+  <pla-results-header>
+    <div
+      style="
+        width: 100%;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      "
+    >
+      <p style="margin: 0">Tracking</p>
+      <div style="flex: 1 1 auto"></div>
+      <button
+        mat-icon-button
+        [color]="daysHistory == 1 ? 'secondary' : 'primary'"
+        (click)="setDays(1)"
+      >
+        1
+      </button>
+      <button
+        mat-icon-button
+        [color]="daysHistory == 7 ? 'secondary' : 'primary'"
+        (click)="setDays(7)"
+      >
+        7
+      </button>
+      <button
+        mat-icon-button
+        [color]="daysHistory == 14 ? 'secondary' : 'primary'"
+        (click)="setDays(14)"
+      >
+        14
+      </button>
+      <button
+        mat-icon-button
+        [color]="daysHistory == 31 ? 'secondary' : 'primary'"
+        (click)="setDays(31)"
+      >
+        31
+      </button>
+      <button
+        mat-icon-button
+        [color]="'primary'"
+        (click)="loadAllTrackedRegistrations(daysHistory)"
+      >
+        <mat-icon>refresh</mat-icon>
+      </button>
+    </div>
+  </pla-results-header>
+  <table
+    mat-table
+    matSort
+    *ngIf="allTrackedPlates"
+    [dataSource]="allTrackedPlates"
+    class="mat-elevation-z8"
+  >
+    <ng-container matColumnDef="registration">
+      <th
+        mat-header-cell
+        *matHeaderCellDef
+        mat-sort-header
+        sortActionDescription="Sort by Registration"
+      >
+        Registration
+      </th>
+      <td mat-cell *matCellDef="let element">
+        {{ element.registration }}
+      </td>
+    </ng-container>
+
+    <ng-container matColumnDef="trackCount">
+      <th
+        mat-header-cell
+        *matHeaderCellDef
+        mat-sort-header
+        sortActionDescription="Sort by Total"
+      >
+        Total
+      </th>
+      <td mat-cell *matCellDef="let element">
+        {{ element.trackCount || 0 }}
+      </td>
+    </ng-container>
+
+    <!-- <ng-container matColumnDef="impressionCount">
+      <th
+        mat-header-cell
+        *matHeaderCellDef
+        mat-sort-header
+        sortActionDescription="Sort by Impressions"
+      >
+        Impressions
+      </th>
+      <td mat-cell *matCellDef="let element">
+        {{ element.impressionCount || 0 }}
+      </td>
+    </ng-container> -->
+    <ng-container matColumnDef="comparedCount">
+      <th
+        mat-header-cell
+        *matHeaderCellDef
+        mat-sort-header
+        sortActionDescription="Sort by Compares"
+      >
+        Compares
+      </th>
+      <td mat-cell *matCellDef="let element">
+        {{ element.comparedCount || 0 }}
+      </td>
+    </ng-container>
+    <ng-container matColumnDef="clickCount">
+      <th
+        mat-header-cell
+        *matHeaderCellDef
+        mat-sort-header
+        sortActionDescription="Sort by Clicks"
+      >
+        Clicks
+      </th>
+      <td mat-cell *matCellDef="let element">{{ element.clickCount || 0 }}</td>
+    </ng-container>
+    <ng-container matColumnDef="affiliateCount">
+      <th
+        mat-header-cell
+        *matHeaderCellDef
+        mat-sort-header
+        sortActionDescription="Sort by Affiliate Clicks"
+      >
+        Affiliate
+      </th>
+      <td mat-cell *matCellDef="let element">
+        {{ element.affiliateCount || 0 }}
+      </td>
+    </ng-container>
+
+    <tr mat-header-row *matHeaderRowDef="trackedPlateHeaders"></tr>
+    <tr
+      mat-row
+      *matRowDef="let row; columns: trackedPlateHeaders"
+      (click)="loadRegistrationTrackPoints(row.registration)"
+    ></tr>
+  </table>
+</div>

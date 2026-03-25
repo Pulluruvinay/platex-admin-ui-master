@@ -1,0 +1,68 @@
+<div *ngIf="altSearches" style="margin: 20px 0">
+  <div style="margin: 10px 0">
+    <mat-form-field style="display: block; width: 90%; margin: auto">
+      <mat-label
+        >New search term (case doesn't matter, symbols & spaces do)</mat-label
+      >
+      <input matInput type="text" [(ngModel)]="newAltSearch.searchTerm" />
+    </mat-form-field>
+    <mat-form-field style="display: block; width: 90%; margin: auto">
+      <mat-label
+        >New alt searches, coma separated max 3 terms, (leave blank to stop alt
+        searches for term)</mat-label
+      >
+      <input matInput type="text" [(ngModel)]="newAltSearch.altSearches" />
+    </mat-form-field>
+    <div style="display: block; width: 90%; margin: auto">
+      <button
+        mat-flat-button
+        style="display: block"
+        [color]="'primary'"
+        (click)="saveRow(newAltSearch)"
+      >
+        Save
+      </button>
+    </div>
+  </div>
+  <pla-results-header>
+    <p style="margin: 0">Registered users</p>
+  </pla-results-header>
+  <table mat-table [dataSource]="altSearches" class="mat-elevation-z8">
+    <ng-container matColumnDef="searchTerm">
+      <th mat-header-cell *matHeaderCellDef>Search Term</th>
+      <td mat-cell *matCellDef="let element">{{ element.searchTerm }}</td>
+    </ng-container>
+    <ng-container matColumnDef="altSearches">
+      <th mat-header-cell *matHeaderCellDef>Alt Searches</th>
+      <td
+        mat-cell
+        *matCellDef="let element"
+        (click)="editRow($event, element, true)"
+      >
+        <p *ngIf="!element.editing; else editing">
+          <span *ngFor="let alt of element.altSearches.toString().split(',')"
+            >{{ alt }}
+          </span>
+        </p>
+        <ng-template #editing>
+          <mat-form-field>
+            <input matInput type="text" [(ngModel)]="element.altSearches" />
+          </mat-form-field>
+          <button
+            mat-flat-button
+            [color]="'primary'"
+            (click)="saveRow(element)"
+          >
+            Save
+          </button>
+          <button mat-icon-button (click)="editRow($event, element, false)">
+            <mat-icon>close</mat-icon>
+          </button>
+        </ng-template>
+      </td>
+    </ng-container>
+
+    <tr mat-header-row *matHeaderRowDef="altSearchHeaders"></tr>
+    <tr mat-row *matRowDef="let row; columns: altSearchHeaders"></tr>
+  </table>
+</div>
